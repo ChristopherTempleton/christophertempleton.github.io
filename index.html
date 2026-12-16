@@ -1,0 +1,85 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christopher Templeton | eDiscovery &amp; Technology Policy</title>
+<meta name="description" content="Christopher Templeton's portfolio of data engineering projects and writing on digital evidence and technology policy.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 40 40"><path stroke="#d64221" stroke-width="5" d="M20 1v38M1 20h38M10 3l20 34M3 10l34 20M3 30l34-20M10 37L30 3"/></svg>Christopher Templeton</a>
+<nav><a href="#work">Work</a><a href="#blog">Blog</a><a href="#about">About</a><a class="pill" href="https://github.com/ChristopherTempleton">GitHub</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><h1>Hi, I’m Chris<span>.</span></h1>
+<p>I’m an eDiscovery data engineering consultant. I use SQL and Python to work with digital evidence, and I’m interested in how data shapes technology policy.</p>
+<a class="more" href="#work">Explore my work</a></div>
+<img src="typewriter.svg" alt="Illustration of a vintage typewriter with a page in the roller" width="480" height="406">
+</section>
+<section id="work">
+<h2>Selected work</h2>
+<div class="feature">
+<div class="intro"><div class="tag">Python · eDiscovery</div>
+<h3>How many documents are there?</h3>
+<p>Explore six fictional records from an email collection. Change the counting rule to see what a report might leave out.</p>
+<a class="more" href="https://github.com/ChristopherTempleton/christophertempleton.github.io/blob/main/audit.py">Read the Python code</a>
+</div>
+<div class="demo">
+<div class="buttons" role="group" aria-label="Choose a counting rule"><button aria-pressed="true">Records</button><button aria-pressed="false">Unique content</button><button aria-pressed="false">Parent emails</button></div>
+<div class="files" aria-hidden="true">
+<b>E01<small>Email</small></b><b>A01<small>Budget</small></b><b>A02<small>Notes</small></b><b>E02<small>Email</small></b><b>A03<small>Budget</small></b><b>A04<small>Plan</small></b>
+</div>
+<div aria-live="polite" class="result"><strong>6</strong><span>Each email and attachment has its own record, even when two files have identical contents.</span></div>
+</div>
+</div>
+</section>
+<section id="blog">
+<h2>From the blog</h2>
+{% assign entries = site.posts | sort: 'date' | reverse %}
+{% for entry in entries %}
+<details id="{{ entry.slug | escape }}"><summary><small class="tag">{{ entry.date | date: "%B %-d, %Y" }}</small>{{ entry.title | escape }}</summary><article>{{ entry.content }}</article></details>
+{% endfor %}
+<details id="counting">
+<summary><small class="tag">Methods note · Worked example</small>What a document count leaves out</summary>
+<article>
+<p>Imagine two emails with the same budget spreadsheet attached. The first asks for a review. The second approves the budget. One copy of the spreadsheet may be enough to read the numbers. To reconstruct the decision, you need both connections.</p>
+<p>In the <a href="#work">example above</a>, A01 and A03 represent the same file attached to different messages. Counting unique file contents reduces six records to five. If a report only gives the smaller number, a reader can’t tell how many times the spreadsheet was sent.</p>
+<p>There’s a second issue. The plan marked A04 points to an email called E03, which is absent from the collection. That gap is a reason to check the export. It doesn’t establish why the message is missing.</p>
+<p>A useful note beside the total might read, “Six records, including two parent emails and four attachments. Five distinct file contents. One attachment has no matching parent in this export.” Now a second analyst can reproduce the count and see which question still needs investigation.</p>
+<p class="note">This example uses synthetic data. The demonstration and accompanying note were created with AI assistance.</p>
+</article></details>
+</section>
+<section id="about"><h2>About me</h2>
+<p>My name is Christopher Templeton. I work in eDiscovery data engineering and use SQL, Python, and AI-assisted tools. My research interests include digital evidence and the way technical choices affect the conclusions people draw from data.</p>
+<a class="more" href="https://github.com/ChristopherTempleton">Find me on GitHub</a>
+</section>
+</main>
+<footer>Christopher Templeton <a href="#top">Back to top</a></footer>
+<script>
+const rules = [
+  [6, [], 'Each email and attachment has its own record, even when two files have identical contents.'],
+  [5, [4], 'A03 repeats the contents of A01. The second copy still has a link to a different email.'],
+  [2, [1,2,4,5], 'Only E01 and E02 are parent emails. The parent of A04 is missing from this example.']
+];
+const buttons = document.querySelectorAll('button');
+buttons.forEach((button,index) => button.onclick = () => {
+  const [count, omitted, reason] = rules[index];
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed',i===index));
+  document.querySelectorAll('.files b').forEach((el,i) => el.classList.toggle('dim',omitted.includes(i)));
+  document.querySelector('.result strong').textContent = count;
+  document.querySelector('.result span').textContent = reason;
+});
+function showEntry(){
+  const entry=document.getElementById(location.hash.slice(1));
+  if(entry && entry.tagName==='DETAILS') entry.open=true;
+}
+showEntry();
+window.addEventListener('hashchange',showEntry);
+</script>
+</body></html>
