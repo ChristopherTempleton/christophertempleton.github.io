@@ -1,0 +1,112 @@
+[
+  {
+    "date": "2026-12-11",
+    "type": "AI updates",
+    "region": "Global",
+    "event": "Model release",
+    "title": "OpenAI introduces GPT-6.3 Astra",
+    "summary": "The release focuses on software development, visual design and extended professional tasks. The announcement includes evaluations and availability details.",
+    "source": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "date": "2026-12-10",
+    "type": "AI updates",
+    "region": "United Kingdom",
+    "event": "Draft guidance",
+    "title": "UK AI Security Institute publishes draft safety practices",
+    "summary": "The institute opened a discussion on how developers can maintain human control as AI systems gain capabilities.",
+    "source": "UK government",
+    "url": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+  },
+  {
+    "date": "2026-12-09",
+    "type": "AI updates",
+    "region": "United States",
+    "event": "Draft framework",
+    "title": "NIST releases a draft revision of its risk management framework",
+    "summary": "The proposed Super Intelligence Risk Management Framework 2.0 revises the 2023 AI framework. NIST invited public comments on the draft.",
+    "source": "NIST",
+    "url": "https://www.nist.gov/artificial-intelligence/ai-standards"
+  },
+  {
+    "date": "2026-11-09",
+    "type": "AI updates",
+    "region": "Global",
+    "event": "Model release",
+    "title": "Anthropic introduces Claude Fable 5.2 and Mythos 5.2",
+    "summary": "Anthropic announced two models and highlighted coding, financial analysis and scientific work as focus areas.",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/models"
+  },
+  {
+    "date": "2026-09-24",
+    "type": "Legislation",
+    "region": "United States",
+    "event": "Introduced",
+    "title": "H.R. 10538 · Ban Artificial Superintelligence Act",
+    "summary": "The US House proposal was referred to the Committee on Oversight and Government Reform. The linked text is the introduced version.",
+    "source": "GovInfo",
+    "url": "https://www.govinfo.gov/app/details/BILLS-119hr10538ih"
+  },
+  {
+    "date": "2026-08-02",
+    "type": "Legislation",
+    "region": "European Union",
+    "event": "Implementation",
+    "title": "EU AI Act reaches its general application date",
+    "summary": "The EU AI Office and national authorities took on enforcement responsibilities. Exceptions and separate timelines apply to some provisions.",
+    "source": "European Commission",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+  },
+  {
+    "date": "2026-05-14",
+    "type": "Legislation",
+    "region": "United States",
+    "event": "Signed",
+    "title": "Colorado SB 26-189 · Automated decisions",
+    "summary": "Colorado revised its 2024 framework for automated decisions affecting access to employment, housing, lending and other opportunities.",
+    "source": "Colorado General Assembly",
+    "url": "https://www.leg.colorado.gov/bills/SB26-189"
+  },
+  {
+    "date": "2025-09-29",
+    "type": "Legislation",
+    "region": "United States",
+    "event": "Signed",
+    "title": "California SB 53 · Frontier AI transparency",
+    "summary": "California adopted transparency and incident reporting measures for developers of advanced AI models.",
+    "source": "Governor of California",
+    "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/"
+  },
+  {
+    "date": "2025-05-19",
+    "type": "Legislation",
+    "region": "United States",
+    "event": "Signed",
+    "title": "TAKE IT DOWN Act · Public Law 119-12",
+    "summary": "The US enacted legislation addressing nonconsensual intimate imagery, including digitally generated images, and removal procedures for covered platforms.",
+    "source": "GovInfo",
+    "url": "https://www.govinfo.gov/app/details/PLAW-119publ12"
+  },
+  {
+    "date": "2024-09-29",
+    "type": "Legislation",
+    "region": "United States",
+    "event": "Signed",
+    "title": "California AB 2013 · Training data disclosures",
+    "summary": "The state adopted disclosure requirements for developers concerning data used to train generative AI systems.",
+    "source": "Governor of California",
+    "url": "https://www.gov.ca.gov/2024/09/29/governor-newsom-announces-new-initiatives-to-advance-safe-and-responsible-ai-protect-californians/"
+  },
+  {
+    "date": "2024-06-13",
+    "type": "Legislation",
+    "region": "European Union",
+    "event": "Adopted",
+    "title": "European Union adopts the AI Act",
+    "summary": "Regulation 2024/1689 established a risk-based framework for AI systems and rules for general-purpose models. Its requirements take effect in stages.",
+    "source": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32024R1689"
+  }
+]

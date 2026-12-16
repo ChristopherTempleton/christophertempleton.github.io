@@ -32,6 +32,13 @@ Write your first paragraph here.
 Add a second paragraph here.
 ```
 
-Choose Commit changes and describe what you added. GitHub Pages rebuilds the blog automatically. Entries appear on the homepage, newest first. Link to an entry by adding its filename slug to the URL, e.g. /#reading-a-report.
+Choose Commit changes and describe what you added. GitHub Pages rebuilds the blog automatically. Entries appear in Archives, newest first. Link to an entry by adding its filename slug to the URL, e.g. /#post-reading-a-report.
 
 This repository and its history are public. Keep unpublished drafts, confidential documents and credentials outside it.
+
+## Three sections
+
+- Archives (#archives) collects the blog and writing samples. Use the upload link there while signed in to GitHub, choose PDF or DOCX files with descriptive filenames, and commit. The site automatically lists these documents, replacing hyphens and underscores with spaces. Use PDF for consistent display. Everything uploaded is public, including embedded document metadata. Remove sensitive information first. Use unique filenames to keep previous work.
+- AI tracker (#tracker) reads events.json, a manually maintained collection. Each entry represents a dated event. Add a new object using the same fields and an official source URL. Use YYYY-MM-DD dates and update the review date in index.html. The dropdowns and filtered CSV export update automatically.
+- eDiscovery projects (#projects) contains the Python example and a SQLite reconciliation. Run the latter with sqlite3 < reconciliation.sql. Add project descriptions and links inside the projects section of index.html.
+

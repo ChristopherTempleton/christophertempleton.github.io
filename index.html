@@ -8,22 +8,69 @@ layout: null
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christopher Templeton | eDiscovery &amp; Technology Policy</title>
 <meta name="description" content="Christopher Templeton's portfolio of data engineering projects and writing on digital evidence and technology policy.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
 <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 40 40"><path stroke="#d64221" stroke-width="5" d="M20 1v38M1 20h38M10 3l20 34M3 10l34 20M3 30l34-20M10 37L30 3"/></svg>Christopher Templeton</a>
-<nav><a href="#work">Work</a><a href="#blog">Blog</a><a href="#about">About</a><a class="pill" href="https://github.com/ChristopherTempleton">GitHub</a></nav>
+<nav><a href="#archives">Archives</a><a href="#tracker">AI tracker</a><a href="#projects">Projects</a><a class="pill" href="https://github.com/ChristopherTempleton">GitHub</a></nav>
 </header>
 <main>
+<div id="home">
 <section class="hero">
 <div><h1>Hi, I’m Chris<span>.</span></h1>
 <p>I’m an eDiscovery data engineering consultant. I use SQL and Python to work with digital evidence, and I’m interested in how data shapes technology policy.</p>
-<a class="more" href="#work">Explore my work</a></div>
+<a class="more" href="#explore">Explore my work</a></div>
 <img src="typewriter.svg" alt="Illustration of a vintage typewriter with a page in the roller" width="480" height="406">
 </section>
-<section id="work">
-<h2>Selected work</h2>
+
+<section id="explore" aria-label="Explore my work">
+<a href="#archives"><img src="archives.svg" alt=""><h2>Archives</h2><p>Writing samples, essays and notes on data and policy.</p></a>
+<a href="#tracker"><img src="tracker.svg" alt=""><h2>AI tracker</h2><p>Legislation, model releases and policy developments, with original sources.</p></a>
+<a href="#projects"><img src="projects.svg" alt=""><h2>eDiscovery projects</h2><p>Interactive examples and code for checking legal data with Python and SQL.</p></a>
+</section>
+</div>
+<section id="archives" hidden>
+<h1>Archives</h1>
+<p class="lead">Writing samples, blog posts and notes on how data is used in practice.</p>
+{% assign files = site.static_files | sort: 'name' %}
+{% for file in files %}
+{% assign ext = file.extname | downcase %}
+{% if ext == '.pdf' or ext == '.docx' %}
+<a class="paper" href="{{ file.path | relative_url | escape }}"><small class="tag">Writing sample · {{ ext | remove: '.' | upcase }}</small>{{ file.basename | replace: '-', ' ' | replace: '_', ' ' | escape }}</a>
+{% endif %}
+{% endfor %}
+{% for entry in site.posts %}
+<details id="post-{{ entry.slug | escape }}"><summary><small class="tag">{{ entry.date | date: "%B %-d, %Y" }}</small>{{ entry.title | escape }}</summary><article>{{ entry.content }}</article></details>
+{% endfor %}
+<details id="counting">
+<summary><small class="tag">Methods note · Worked example</small>What a document count leaves out</summary>
+<article>
+<p>Imagine two emails with the same budget spreadsheet attached. The first asks for a review. The second approves the budget. One copy of the spreadsheet may be enough to read the numbers. To reconstruct the decision, you need both connections.</p>
+<p>In the <a href="#projects">interactive example</a>, A01 and A03 represent the same file attached to different messages. Counting unique file contents reduces six records to five. If a report only gives the smaller number, a reader can’t tell how many times the spreadsheet was sent.</p>
+<p>There’s a second issue. The plan marked A04 points to an email called E03, which is absent from the collection. That gap is a reason to check the export. It doesn’t establish why the message is missing.</p>
+<p>A useful note beside the total might read, “Six records, including two parent emails and four attachments. Five distinct file contents. One attachment has no matching parent in this export.” Now a second analyst can reproduce the count and see which question still needs investigation.</p>
+<p class="note">This example uses synthetic data. The demonstration and accompanying note were created with AI assistance.</p>
+</article></details>
+
+<p class="note owner"><a class="more" href="https://github.com/ChristopherTempleton/christophertempleton.github.io/upload/main">Upload writing via GitHub</a> · Owner access required</p>
+</section>
+<section id="tracker" hidden>
+<h1>AI tracker</h1>
+<p class="lead">A timeline of AI legislation, public guidance and major model releases. Each record links to its original source.</p>
+<div class="tools">
+<label>Search<input id="search" type="search" placeholder="Bill, topic or organization"></label>
+<label>Category<select id="type"><option value="">All categories</option></select></label>
+<label>Region<select id="region"><option value="">All regions</option></select></label>
+<label>Event<select id="event"><option value="">All events</option></select></label>
+</div>
+<div class="counts"><span id="total" role="status">Loading records…</span><button id="reset">Clear filters</button><button id="download" disabled>Download CSV</button></div>
+<p class="note">Curated through December 16, 2026 · Events describe milestones on the dates shown. Check the source for current legal status.</p>
+<div id="results"></div>
+</section>
+<section id="projects" hidden>
+<h1>eDiscovery projects</h1>
+<p class="lead">Data engineering examples built with synthetic records. Explore the results here or run the code locally.</p>
 <div class="feature">
 <div class="intro"><div class="tag">Python · eDiscovery</div>
 <h3>How many documents are there?</h3>
@@ -38,48 +85,18 @@ layout: null
 <div aria-live="polite" class="result"><strong>6</strong><span>Each email and attachment has its own record, even when two files have identical contents.</span></div>
 </div>
 </div>
-</section>
-<section id="blog">
-<h2>From the blog</h2>
-{% assign entries = site.posts | sort: 'date' | reverse %}
-{% for entry in entries %}
-<details id="{{ entry.slug | escape }}"><summary><small class="tag">{{ entry.date | date: "%B %-d, %Y" }}</small>{{ entry.title | escape }}</summary><article>{{ entry.content }}</article></details>
-{% endfor %}
-<details id="counting">
-<summary><small class="tag">Methods note · Worked example</small>What a document count leaves out</summary>
-<article>
-<p>Imagine two emails with the same budget spreadsheet attached. The first asks for a review. The second approves the budget. One copy of the spreadsheet may be enough to read the numbers. To reconstruct the decision, you need both connections.</p>
-<p>In the <a href="#work">example above</a>, A01 and A03 represent the same file attached to different messages. Counting unique file contents reduces six records to five. If a report only gives the smaller number, a reader can’t tell how many times the spreadsheet was sent.</p>
-<p>There’s a second issue. The plan marked A04 points to an email called E03, which is absent from the collection. That gap is a reason to check the export. It doesn’t establish why the message is missing.</p>
-<p>A useful note beside the total might read, “Six records, including two parent emails and four attachments. Five distinct file contents. One attachment has no matching parent in this export.” Now a second analyst can reproduce the count and see which question still needs investigation.</p>
-<p class="note">This example uses synthetic data. The demonstration and accompanying note were created with AI assistance.</p>
-</article></details>
-</section>
-<section id="about"><h2>About me</h2>
-<p>My name is Christopher Templeton. I work in eDiscovery data engineering and use SQL, Python, and AI-assisted tools. My research interests include digital evidence and the way technical choices affect the conclusions people draw from data.</p>
-<a class="more" href="https://github.com/ChristopherTempleton">Find me on GitHub</a>
+
+<p class="note"><a class="more" href="#counting">Read the methods note</a> · <a class="more" href="https://github.com/ChristopherTempleton/christophertempleton.github.io/blob/main/test_audit.py">See the tests</a></p>
+<div class="feature sql">
+<div><div class="tag">SQL · Delivery checks</div><h3>When totals match but documents don’t</h3>
+<p>A delivery contains four rows, exactly the number expected. Comparing identifiers reveals two missing documents, a duplicate and an unexpected file.</p>
+<a class="more" href="https://github.com/ChristopherTempleton/christophertempleton.github.io/blob/main/reconciliation.sql">Read the SQLite query</a></div>
+<div class="sheet"><table><caption>Delivery reconciliation</caption><thead><tr><th>Document</th><th>Copies</th><th>Result</th></tr></thead>
+<tbody><tr><td>D01</td><td>1</td><td>Matched</td></tr><tr><td>D02</td><td>2</td><td>Duplicate</td></tr><tr><td>D03</td><td>0</td><td>Missing</td></tr><tr><td>D04</td><td>0</td><td>Missing</td></tr><tr><td>D05</td><td>1</td><td>Unexpected</td></tr></tbody></table></div>
+</div>
+<p class="note">Both demonstrations were developed with AI assistance.</p>
 </section>
 </main>
-<footer>Christopher Templeton <a href="#top">Back to top</a></footer>
-<script>
-const rules = [
-  [6, [], 'Each email and attachment has its own record, even when two files have identical contents.'],
-  [5, [4], 'A03 repeats the contents of A01. The second copy still has a link to a different email.'],
-  [2, [1,2,4,5], 'Only E01 and E02 are parent emails. The parent of A04 is missing from this example.']
-];
-const buttons = document.querySelectorAll('button');
-buttons.forEach((button,index) => button.onclick = () => {
-  const [count, omitted, reason] = rules[index];
-  buttons.forEach((b,i) => b.setAttribute('aria-pressed',i===index));
-  document.querySelectorAll('.files b').forEach((el,i) => el.classList.toggle('dim',omitted.includes(i)));
-  document.querySelector('.result strong').textContent = count;
-  document.querySelector('.result span').textContent = reason;
-});
-function showEntry(){
-  const entry=document.getElementById(location.hash.slice(1));
-  if(entry && entry.tagName==='DETAILS') entry.open=true;
-}
-showEntry();
-window.addEventListener('hashchange',showEntry);
-</script>
+<footer>Christopher Templeton <a href="#top">Home</a></footer>
+<script src="portfolio.js"></script>
 </body></html>
