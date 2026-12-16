@@ -14,7 +14,7 @@ Expect six records, five distinct contents, two parent emails and one unmatched 
 ## Edit the site
 
 - Edit index.html to change the introduction, project or methods note.
-- Edit style.css to change the layout. The typewriter illustration is typewriter.svg.
+- Edit style.css to change the layout. The three book covers are drawn with inline SVG in index.html.
 - GitHub Pages uses Jekyll to build the site from the main branch. No ChatGPT account or external API is required.
 
 ## Publish a blog post
