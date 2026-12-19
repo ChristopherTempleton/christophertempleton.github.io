@@ -14,13 +14,13 @@ buttons.forEach((button,index) => button.onclick = () => {
 const byId = id => document.getElementById(id);
 function navigate() {
   const key=decodeURIComponent(location.hash.slice(1));
-  const entry=byId(key);
-  const aliases={work:'projects',blog:'archives',about:'home'};
+  const entry=byId(key==='work'?'projects':key);
+  const aliases={blog:'archives',about:'home'};
   const current=entry?.closest('#archives')?'archives':
-    ['projects','tracker'].includes(key)?key:aliases[key]||'home';
-  for(const id of ['home','archives','tracker','projects']) byId(id).hidden = current!==id;
+    key==='tracker'?key:aliases[key]||'home';
+  for(const id of ['home','archives','tracker']) byId(id).hidden = current!==id;
   document.querySelectorAll('nav a').forEach(a=>{
-    if(a.hash==='#'+current) a.setAttribute('aria-current','page');
+    if(a.hash==='#'+(entry?.id==='projects'?'projects':current)) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
   if(entry?.tagName==='DETAILS') entry.open=true;
@@ -29,6 +29,11 @@ function navigate() {
 }
 navigate();
 window.addEventListener('hashchange',navigate);
+document.querySelectorAll('a[href="#projects"]').forEach(link=>{
+  link.addEventListener('click',()=>{
+    if(location.hash==='#projects') navigate();
+  });
+});
 
 const facets=['type','region','event'];
 const dateFmt=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});

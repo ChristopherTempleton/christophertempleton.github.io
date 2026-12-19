@@ -50,7 +50,7 @@ details{border-top:1px solid var(--rule)}
 summary{cursor:pointer;list-style:none;position:relative;padding:1.6rem 3rem 1.6rem 0}
 summary::-webkit-details-marker{display:none}
 summary:after{position:absolute;right:0;top:35%;content:'+'}
-details[open] summary:after{content:'−'}
+details[open]>summary:after{content:'−'}
 article{max-width:680px;font:1.3rem/1.65 Georgia;overflow-wrap:anywhere}
 article img{max-width:100%}
 pre{overflow:auto}
@@ -94,3 +94,33 @@ main>section{padding:2rem 0}footer{margin-top:2.2rem}
 .result{min-height:8rem;gap:.8rem}.result strong{font-size:3rem}h3,summary{font-size:1.8rem}
 }
 @media(prefers-reduced-motion:reduce){#explore a{transition:none}#explore a:is(:hover,:focus-visible){transform:none}}
+
+.guide{margin-top:clamp(2rem,4vw,3rem);counter-reset:section}
+.guide h2{font-size:clamp(1.9rem,3vw,2.4rem);margin-bottom:1rem}
+.guide>details{counter-increment:section;border-bottom:0}
+.guide>details:last-child{border-bottom:1px solid var(--rule)}
+.guide summary{display:flex;align-items:center;gap:1rem;padding:1rem 2rem 1rem 0;font:1.45rem/1.25 Georgia;letter-spacing:-.025em}
+.guide summary:after{top:50%;transform:translateY(-50%)}
+.guide>details>summary:before{content:counter(section,decimal-leading-zero);width:2rem;color:var(--gold);font:.78rem Arial;letter-spacing:.12em}
+.guide em{font:italic 1.05rem Georgia;color:var(--soft)}
+.annotation{margin:0 4% 1.5rem 3rem;color:var(--soft);font:1.18rem/1.55 Georgia}
+.annotation p{max-width:72ch;margin:0 0 .75rem}
+.annotation a{color:var(--gold);text-underline-offset:.22em}
+.annotation a:hover,.annotation p a{text-decoration:underline}
+.method{margin-top:1.3rem;background:#f6efdf;color:#1c3634;padding:0 1.3rem;border-left:4px solid #ac7754;--gold:#843f2c}
+.method summary{font-size:1.2rem}
+.method ol{padding:0 0 .6rem 2rem;margin:0;list-style:decimal-leading-zero}
+.method li{padding:.85rem .25rem;border-top:1px solid #213e3838;font:1rem/1.55 Arial}
+.method li::marker{color:var(--gold);font:italic 1rem Georgia}
+.method h3{font:1.3rem/1.25 Georgia;letter-spacing:-.02em;margin-bottom:.3rem}
+@media(max-width:640px){
+  .annotation{margin:0 0 1.1rem;font-size:1.1rem}
+  .guide em{display:none}
+  .guide summary{gap:.4rem}
+  .method{padding:0 .85rem}
+}
+@media(max-width:540px){
+  footer{display:grid;grid-template-columns:auto auto;gap:.75rem}
+  footer a:nth-child(even){text-align:right}
+}
+.method .scope{font:italic 1.06rem/1.5 Georgia}
