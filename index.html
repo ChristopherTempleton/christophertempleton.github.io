@@ -64,17 +64,17 @@ layout: null
 <details open>
 <summary>Research Index <em>Inside the AI Tracker</em></summary>
 <div class="annotation">
-<p>Start with <a href="https://ChristopherTempleton.com/ai-intelligence-tracker/#overview">The Overview</a> for highlights from the 2014–2025 archive. Search the index by source, date or subject to explore scientific discoveries, model capabilities, security incidents and AI policy. Open a title to inspect its sources at the Study Desk.</p>
+<p>The Research Index checks ten feeds every six hours for new work in AI, cybersecurity, law and eDiscovery. Search recent headlines alongside the 2014–2025 archive, or visit <a href="https://ChristopherTempleton.com/ai-intelligence-tracker/#overview">The Overview</a> for highlights I’ve selected from the archive.</p>
 <a href="https://ChristopherTempleton.com/ai-intelligence-tracker/#all">Explore the Research Index →</a>
 <details class="method">
 <summary>How the AI Tracker works</summary>
-<p class="scope">The public reader currently uses a historical archive. The collection and edition workflow below runs separately in development.</p>
+<p class="scope">The Index adds links automatically. I choose the highlights in The Overview by hand.</p>
 <ol>
-<li><h3>Collect the source records</h3>The backend checks registered sources, including research publishers, security advisories and legislative feeds. It records the original headline, source URL and publication date. Collection time is tracked separately.</li>
-<li><h3>Keep a research archive</h3>A private SQLite database stores collected records. Several entries can point to the same URL, and different publishers can report on one event. Keeping those distinctions makes it possible to revisit a lead.</li>
-<li><h3>Review and select</h3>Suggested subjects help organize the collection. Source checks and editorial review determine which records can advance. Each selection in The Overview points back to a specific record in the index.</li>
-<li><h3>Build an edition</h3>The backend prepares a versioned JSON file for the reader. Each edition refers to specific article revisions so the reader can identify corrections and withdrawals. The private database stays separate from this file.</li>
-<li><h3>Read and verify</h3>The browser checks the edition against the shared data format and builds the Overview, Ledger and Study Desk. Verified event identifiers connect related coverage. Timestamps and coverage warnings help readers spot stale or incomplete information.</li>
+<li><h3>Check the feeds</h3>The tracker collects headlines from research labs, government agencies and specialist publications. It records when it checked each feed separately from the date the publisher supplied.</li>
+<li><h3>Keep a research archive</h3>A private database preserves the source records. Different publishers may cover the same event, so you can compare their accounts.</li>
+<li><h3>Filter recent links</h3>The Index checks links against approved publisher sites, screens for promotional material and groups headlines by topic automatically. A topic can be wrong, and a headline alone can’t confirm a claim.</li>
+<li><h3>Publish the Index</h3>Up to 250 links from the past 14 days appear alongside the historical archive. Each new entry shows the publisher’s headline, name, link, feed date and topic.</li>
+<li><h3>Check the source</h3>Open a title at the Study Desk to follow the link to the original publication. The Index shows when the feeds were last checked. If that check is eight hours old, the reader hides recent links and keeps the archive available.</li>
 </ol>
 </details>
 </div>
